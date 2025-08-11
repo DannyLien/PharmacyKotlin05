@@ -122,6 +122,7 @@ class MainActivity : AppCompatActivity() {
         val menuId = item.itemId
         when (menuId) {
             R.id.action_maps -> {
+                PharmacyViewModel.PharmacyDataHolder.filterData = null
                 Intent(this, MapsActivity::class.java)
                     .also { startActivity(it) }
             }
@@ -132,5 +133,6 @@ class MainActivity : AppCompatActivity() {
         }
         return super.onOptionsItemSelected(item)
     }
+
 }
 
