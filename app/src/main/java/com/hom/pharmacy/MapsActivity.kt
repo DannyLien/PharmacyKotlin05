@@ -1,6 +1,7 @@
 package com.hom.pharmacy
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -21,7 +22,7 @@ import com.google.android.gms.maps.model.MarkerOptions
 import com.google.android.material.snackbar.Snackbar
 import com.hom.pharmacy.databinding.ActivityMapsBinding
 
-class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
+class MapsActivity : AppCompatActivity(), OnMapReadyCallback, GoogleMap.OnInfoWindowClickListener {
     private var myMarker: Marker? = null
     private val requestLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -61,6 +62,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
         setUpdataLocation()
         setMyLocation()
         mMap.setInfoWindowAdapter(MyInfoAdapter(this))
+        mMap.setOnInfoWindowClickListener(this)
     }
 
     private fun setUpdataLocation() {
@@ -163,6 +165,19 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
             }
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    override fun onInfoWindowClick(marker: Marker) {
+        pharmacyData?.also { pharm ->
+            val data = pharm.features.filter {
+                it.properties.name == marker.title
+            }
+            if (!data.isNullOrEmpty()) {
+                PharmacyViewModel.PharmacyDataHolder.filterData = data.first()
+                Intent(this, PharmacyActivity::class.java)
+                    .also { startActivity(it) }
+            }
+        }
     }
 
 }
