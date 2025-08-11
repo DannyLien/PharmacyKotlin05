@@ -1,12 +1,14 @@
 package com.hom.pharmacy
 
+import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.hom.pharmacy.databinding.RowPharmViewBinding
 
-class PharmacyAdapter(val pharmData: List<Feature>) :
+class PharmacyAdapter(val context: Context, val pharmData: List<Feature>) :
     RecyclerView.Adapter<PharmacyAdapter.PharmacyInfoViewHolder>() {
     class PharmacyInfoViewHolder(val view: RowPharmViewBinding) : ViewHolder(view.root) {
         val pharmName = view.rowItemName
@@ -30,8 +32,12 @@ class PharmacyAdapter(val pharmData: List<Feature>) :
         holder.pharmName.setText(data.properties.name)
         holder.pharmAdult.setText(data.properties.mask_adult.toString())
         holder.pharmChild.setText(data.properties.mask_child.toString())
+        holder.itemView.setOnClickListener {
+            PharmacyViewModel.PharmacyDataHolder.filterData = data
+            Intent(context, PharmacyActivity::class.java)
+                .also { context.startActivity(it) }
+        }
     }
-
 
 }
 

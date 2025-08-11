@@ -29,7 +29,14 @@ class PharmacyActivity : AppCompatActivity() {
             insets
         }
         findViews()
-
+        val pharmacyData = PharmacyViewModel.PharmacyDataHolder.filterData
+        pharmacyData?.also {
+            tvPharmName.setText(it.properties.name)
+            tvPharmAdult.setText(it.properties.mask_adult.toString())
+            tvPharmChild.setText(it.properties.mask_child.toString())
+            tvPharmPhone.setText(it.properties.phone)
+            tvPharmAddress.setText(it.properties.address)
+        }
     }
 
     private fun findViews() {

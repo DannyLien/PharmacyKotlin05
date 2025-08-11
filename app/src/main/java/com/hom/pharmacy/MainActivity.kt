@@ -43,6 +43,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         findViews()
+        PharmacyViewModel.PharmacyDataHolder.filterData = null
         vm = ViewModelProvider(this).get(PharmacyViewModel::class.java)
         vm.vmLoadPharmacy()
         vm.getPharmInfo.observe(this) {
@@ -98,8 +99,7 @@ class MainActivity : AppCompatActivity() {
                         it.properties.town == currentTown
             }
             if (!data.isNullOrEmpty()) {
-                Log.d(TAG, "setRecyPharmacy: mask-recyPharmacy- ${data} ")
-                recy.adapter = PharmacyAdapter(data)
+                recy.adapter = PharmacyAdapter(this, data)
             }
         }
     }
