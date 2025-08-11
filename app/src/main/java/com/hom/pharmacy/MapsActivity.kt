@@ -60,6 +60,7 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
         mMap = googleMap
         setUpdataLocation()
         setMyLocation()
+        mMap.setInfoWindowAdapter(MyInfoAdapter(this))
     }
 
     private fun setUpdataLocation() {
